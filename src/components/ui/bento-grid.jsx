@@ -1,13 +1,11 @@
-import { cn } from "../../lib/utils";
+import React, { useRef } from 'react';
+import { cn } from '../../lib/utils';
 
-export const BentoGrid = ({
-  className,
-  children,
-}) => {
+export const BentoGrid = ({ className, children }) => {
   return (
     <div
       className={cn(
-        "grid md:auto-rows-[20rem] grid-cols-1 md:grid-cols-3 gap-4 mx-auto ",
+        'grid md:auto-rows-[minmax(22rem,auto)] grid-cols-1 md:grid-cols-3 gap-5 mx-auto',
         className
       )}
     >
@@ -16,29 +14,40 @@ export const BentoGrid = ({
   );
 };
 
-export const BentoGridItem = ({
-  className,
-  title,
-  description,
-  header,
-  icon,
-}) => {
+export const BentoGridItem = ({ className, title, description, header, icon }) => {
+  const cardRef = useRef(null);
+
+  const handlePointerMove = (e) => {
+    const el = cardRef.current;
+    if (!el || e.pointerType === 'touch') return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <div
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      style={{ '--spotlight-color': 'rgba(227, 30, 36, 0.14)' }}
       className={cn(
-        "row-span-1 rounded-2xl group/bento hover:shadow-xl transition duration-200 bg-secondary p-4 justify-between flex flex-col space-y-4 overflow-hidden border border-gray-200",
+        'spotlight-card relative row-span-1 rounded-2xl group/bento hover:shadow-[0_18px_45px_rgba(0,0,0,0.45)] transition duration-300 bg-secondary p-4 sm:p-5 justify-between flex flex-col gap-4 overflow-hidden border border-white/15 hover:border-primary/50',
         className
       )}
     >
-      <div className="flex-1 w-full overflow-hidden rounded-xl bg-gradient-to-br from-neutral-200 to-neutral-100 flex justify-center items-center">
+      <span
+        className="spotlight-glow pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 w-full h-48 md:h-52 shrink-0 overflow-hidden rounded-xl bg-neutral-200 flex justify-center items-center">
         {header}
       </div>
-      <div className="group-hover/bento:translate-x-2 transition duration-200 mt-2">
+      <div className="relative z-10 flex flex-col flex-1 group-hover/bento:translate-x-1 transition duration-200">
         {icon}
-        <div className="font-heading font-bold text-dark mb-2 text-lg">
+        <h4 className="font-heading text-dark mb-2 text-lg leading-snug tracking-[0.01em]">
           {title}
-        </div>
-        <div className="font-sans font-normal text-gray-600 text-sm">
+        </h4>
+        <div className="font-sans font-normal text-neutral-700 text-sm flex-1 flex flex-col">
           {description}
         </div>
       </div>

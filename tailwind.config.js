@@ -7,11 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#00d4ff',
-        secondary: '#7c3aed',
-        accent: '#c0c0c0',
-        dark: '#0a0a0f',
-        light: '#f8fafc'
+        primary: '#E31E24',
+        secondary: '#F5F5F0',
+        accent: '#E31E24',
+        dark: '#0A0A0A',
+        'dark-lighter': '#141414',
+        light: '#F5F5F0'
       }
     }
   },
