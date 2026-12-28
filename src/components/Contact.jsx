@@ -1,11 +1,16 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
+import emailjs from '@emailjs/browser';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Mail, MapPin, Phone, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import SpotlightCard from './ui/spotlight-card';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'default_service';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_kdp8e4l';
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'QlZOZrwyFuJ6OTK_Q';
 
 const SOCIAL_LINKS = [
   { icon: 'fab fa-github', url: 'https://github.com/MHouz', label: 'GitHub' },
@@ -21,6 +26,9 @@ const SOCIAL_LINKS = [
 
 const Contact = () => {
   const container = useRef(null);
+  const formRef = useRef(null);
+  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
+  const [feedback, setFeedback] = useState('');
 
   useGSAP(
     () => {
@@ -46,6 +54,48 @@ const Contact = () => {
     },
     { scope: container }
   );
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = formRef.current;
+    if (!form) return;
+
+    const formData = new FormData(form);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const subject = String(formData.get('subject') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    if (!name || !email || !subject || !message) {
+      setStatus('error');
+      setFeedback('Please fill in all fields before sending your message.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus('error');
+      setFeedback('Please enter a valid email address.');
+      return;
+    }
+
+    setStatus('sending');
+    setFeedback('');
+
+    try {
+      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form, {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      });
+      setStatus('success');
+      setFeedback('Message sent successfully! I will get back to you soon.');
+      form.reset();
+    } catch (err) {
+      console.error('EmailJS send failed:', err);
+      setStatus('error');
+      setFeedback(
+        'Could not send your message right now. Please try again or email mohamedouze43@gmail.com directly.'
+      );
+    }
+  };
 
   return (
     <section
@@ -151,7 +201,10 @@ const Contact = () => {
 
           <div className="contact-reveal">
             <form
+              ref={formRef}
               id="contact-form"
+              onSubmit={handleSubmit}
+              noValidate
               className="bg-secondary p-6 sm:p-10 rounded-[2rem] border border-white/15 focus-within:border-primary/40 shadow-2xl transition-colors"
             >
               <h3 className="text-xl sm:text-2xl font-heading mb-7 text-dark uppercase tracking-[0.015em]">
@@ -170,7 +223,9 @@ const Contact = () => {
                     type="text"
                     id="name"
                     name="name"
-                    className="w-full bg-white text-dark placeholder:text-neutral-400 border-2 border-neutral-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-sans"
+                    required
+                    disabled={status === 'sending'}
+                    className="w-full bg-white text-dark placeholder:text-neutral-400 border-2 border-neutral-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-sans disabled:opacity-60"
                     placeholder="Your name"
                   />
                 </div>
@@ -186,7 +241,9 @@ const Contact = () => {
                     type="email"
                     id="email"
                     name="email"
-                    className="w-full bg-white text-dark placeholder:text-neutral-400 border-2 border-neutral-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-sans"
+                    required
+                    disabled={status === 'sending'}
+                    className="w-full bg-white text-dark placeholder:text-neutral-400 border-2 border-neutral-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-sans disabled:opacity-60"
                     placeholder="your.email@example.com"
                   />
                 </div>
@@ -202,7 +259,9 @@ const Contact = () => {
                     type="text"
                     id="subject"
                     name="subject"
-                    className="w-full bg-white text-dark placeholder:text-neutral-400 border-2 border-neutral-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-sans"
+                    required
+                    disabled={status === 'sending'}
+                    className="w-full bg-white text-dark placeholder:text-neutral-400 border-2 border-neutral-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-sans disabled:opacity-60"
                     placeholder="What's this about?"
                   />
                 </div>
@@ -218,20 +277,52 @@ const Contact = () => {
                     id="message"
                     name="message"
                     rows="4"
-                    className="w-full bg-white text-dark placeholder:text-neutral-400 border-2 border-neutral-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-sans resize-none"
+                    required
+                    disabled={status === 'sending'}
+                    className="w-full bg-white text-dark placeholder:text-neutral-400 border-2 border-neutral-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-sans resize-none disabled:opacity-60"
                     placeholder="Your message here..."
                   ></textarea>
                 </div>
 
+                {status === 'success' && (
+                  <div
+                    role="status"
+                    className="flex items-start gap-2.5 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm font-medium text-emerald-800"
+                  >
+                    <CheckCircle2 size={18} className="shrink-0 mt-0.5 text-emerald-600" />
+                    <span>{feedback}</span>
+                  </div>
+                )}
+
+                {status === 'error' && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-medium text-red-800"
+                  >
+                    <AlertCircle size={18} className="shrink-0 mt-0.5 text-red-600" />
+                    <span>{feedback}</span>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full bg-primary text-white py-4 rounded-xl font-bold uppercase tracking-wider text-sm hover:bg-dark transition-colors flex items-center justify-center group mt-2 cursor-pointer"
+                  disabled={status === 'sending'}
+                  className="w-full bg-primary text-white py-4 rounded-xl font-bold uppercase tracking-wider text-sm hover:bg-dark transition-colors flex items-center justify-center group mt-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  Send Message
-                  <Send
-                    size={16}
-                    className="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"
-                  />
+                  {status === 'sending' ? (
+                    <>
+                      <Loader2 size={16} className="mr-2 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <Send
+                        size={16}
+                        className="ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"
+                      />
+                    </>
+                  )}
                 </button>
               </div>
             </form>

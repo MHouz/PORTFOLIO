@@ -6,7 +6,6 @@ import { SplitText } from './ui/split-text';
 import MagicRings from './ui/MagicRings';
 import StarBorder from './ui/StarBorder';
 import FluidCursorEffect from './ui/FluidCursorEffect';
-import DownloadCVButton from './DownloadCVButton';
 
 const Hero = () => {
   const container = useRef(null);
@@ -90,11 +89,6 @@ const Hero = () => {
             >
               Contact Me
             </StarBorder>
-
-            {/* Desktop/Tablet inline Download CV button; mobile uses the floating CV button */}
-            <div className="hidden md:block">
-              <DownloadCVButton align="left" />
-            </div>
           </div>
         </div>
 

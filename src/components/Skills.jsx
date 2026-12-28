@@ -149,39 +149,58 @@ const Skills = () => {
           ))}
         </div>
 
-        <div className="mt-16 sm:mt-20 skills-reveal">
-          <h4 className="text-xs font-bold tracking-widest uppercase text-gray-400 mb-5 leading-relaxed">
-            AI, Automation, SEO &amp; Remote Workflow
-          </h4>
-          <div className="marquee-fade">
-            <Marquee pauseOnHover className="[--duration:34s] [--gap:0.875rem] py-2">
-              {marqueeItems.map((item, idx) => (
-                <span
-                  key={idx}
-                  className="bg-white/[0.04] backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-full text-xs font-semibold text-gray-100 tracking-wider uppercase hover:border-primary/60 hover:bg-primary/10 hover:text-white transition-colors whitespace-nowrap"
-                >
-                  {item}
-                </span>
-              ))}
-            </Marquee>
-          </div>
-        </div>
+        <SpotlightCard className="mt-16 sm:mt-20 skills-reveal rounded-[2rem] p-6 sm:p-8 lg:p-10 hover:border-primary/35">
+          <div className="space-y-9">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                <h4 className="text-xs font-bold tracking-widest uppercase text-gray-300 leading-relaxed">
+                  AI, Automation, SEO &amp; Remote Workflow
+                </h4>
+              </div>
+              <div className="marquee-fade">
+                <Marquee pauseOnHover repeat={4} className="[--duration:30s] [--gap:0.875rem] py-1.5">
+                  {marqueeItems.map((item, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex items-center gap-2.5 bg-white/[0.045] backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-full text-xs font-semibold text-gray-100 tracking-wider uppercase hover:border-primary/70 hover:bg-primary/15 hover:text-white transition-all whitespace-nowrap"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary/80 shrink-0"></span>
+                      {item}
+                    </span>
+                  ))}
+                </Marquee>
+              </div>
+            </div>
 
-        <div className="mt-12 skills-reveal">
-          <h4 className="text-xs font-bold tracking-widest uppercase text-gray-400 mb-5">
-            Additional Skills
-          </h4>
-          <div className="flex flex-wrap gap-3">
-            {additionalSkills.map((skill, idx) => (
-              <span
-                key={idx}
-                className="bg-white/[0.04] backdrop-blur-md border border-white/10 px-4 py-2.5 rounded-full text-[11px] sm:text-xs font-semibold text-gray-100 tracking-wider uppercase hover:border-primary/60 hover:bg-primary/10 transition-colors leading-snug"
-              >
-                {skill}
-              </span>
-            ))}
+            <div className="border-t border-white/10 pt-8">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="w-2 h-2 rounded-full bg-secondary/80 shrink-0"></span>
+                <h4 className="text-xs font-bold tracking-widest uppercase text-gray-300 leading-relaxed">
+                  Additional Skills
+                </h4>
+              </div>
+              <div className="marquee-fade">
+                <Marquee
+                  reverse
+                  pauseOnHover
+                  repeat={4}
+                  className="[--duration:26s] [--gap:0.875rem] py-1.5"
+                >
+                  {additionalSkills.map((skill, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex items-center gap-2.5 bg-dark/60 backdrop-blur-md border border-white/15 px-5 py-2.5 rounded-full text-xs font-semibold text-white tracking-wider uppercase hover:border-primary/70 hover:bg-primary/15 transition-all whitespace-nowrap"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-white/50 shrink-0"></span>
+                      {skill}
+                    </span>
+                  ))}
+                </Marquee>
+              </div>
+            </div>
           </div>
-        </div>
+        </SpotlightCard>
       </div>
 
       {/* Subtle ambient red glow */}
