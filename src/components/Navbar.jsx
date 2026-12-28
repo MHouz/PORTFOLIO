@@ -15,8 +15,8 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 pt-3 sm:pt-4">
-      <div className="max-w-7xl mx-auto rounded-2xl bg-dark/65 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)] px-5 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center gap-4">
+    <nav className="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 pt-2.5 sm:pt-3">
+      <div className="max-w-7xl mx-auto rounded-2xl bg-dark/65 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)] px-5 sm:px-6 py-2.5 sm:py-3 flex justify-between items-center gap-4">
         <a
           href="#home"
           className="text-lg sm:text-xl lg:text-2xl font-heading uppercase tracking-wider text-white whitespace-nowrap shrink-0"

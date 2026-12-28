@@ -40,40 +40,39 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center relative pt-28 sm:pt-32 pb-16 sm:pb-20 overflow-hidden bg-dark"
+      className="min-h-[100svh] flex items-center justify-center relative pt-24 sm:pt-24 lg:pt-20 pb-10 sm:pb-12 lg:pb-6 overflow-hidden bg-dark"
       ref={container}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-12 lg:gap-16 items-center w-full z-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-8 lg:gap-12 items-center w-full z-10">
         <div className="order-2 md:order-1 flex flex-col justify-center">
-          <h1 className="text-[clamp(2.5rem,7.2vw,6.2rem)] font-heading leading-[1.06] tracking-[0.015em] text-white mb-6 uppercase flex flex-col gap-1">
+          <h1 className="text-[clamp(2.4rem,min(6vw,10.5vh),5.4rem)] font-heading leading-[0.98] tracking-[0.015em] text-white mb-4 sm:mb-5 uppercase flex flex-col gap-0.5">
             <SplitText text="Hello, I'm" />
             <SplitText text="Mohamed" className="text-primary" />
             <SplitText text="Houz" className="text-primary" />
           </h1>
 
-          <h2 className="text-base sm:text-lg lg:text-xl font-sans font-semibold mb-4 text-gray-200 uppercase tracking-wide leading-snug hero-fade">
-            Multimedia Developer — Frontend, WordPress &amp; Graphic Design
+          <h2 className="text-sm sm:text-base lg:text-lg font-sans font-semibold mb-2.5 sm:mb-3 text-gray-200 uppercase tracking-wide leading-snug hero-fade">
+            Multimedia Developer — Frontend, WordPress &amp; Design
           </h2>
 
-          <p className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary mb-6 hero-fade leading-relaxed">
+          <p className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-primary mb-4 sm:mb-5 hero-fade leading-snug">
             <span className="w-2 h-2 rounded-full bg-primary shrink-0 animate-pulse"></span>
-            <span>Marrakech, Morocco (GMT+1) · Open to Remote · Available Now</span>
+            <span>Marrakech (GMT+1) · Open to Remote · Available Now</span>
           </p>
 
-          <p className="text-base sm:text-lg text-gray-300 mb-9 max-w-xl font-sans font-normal hero-fade leading-[1.75]">
-            I take projects from a Figma file to a live, working site — covering frontend development,
-            WordPress/Elementor, and graphic design, powered by Git workflows and AI/automation tools
-            (MCP servers, n8n).
+          <p className="text-sm sm:text-base text-gray-300 mb-6 sm:mb-7 max-w-lg font-sans font-normal hero-fade leading-[1.65]">
+            From Figma to a live site — blending frontend code, WordPress/Elementor, and graphic
+            design with AI/automation workflows (MCP, n8n).
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 hero-fade">
+          <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 hero-fade">
             <StarBorder
               as="a"
               href="#projects"
               className="block"
               color="#E31E24"
               speed="4s"
-              innerClassName="bg-primary text-white px-7 sm:px-8 py-3.5 sm:py-4 font-bold uppercase tracking-wider text-xs sm:text-sm text-center transition-colors hover:bg-white hover:text-primary"
+              innerClassName="bg-primary text-white px-6 sm:px-8 py-3 sm:py-3.5 font-bold uppercase tracking-wider text-xs sm:text-sm text-center transition-colors hover:bg-white hover:text-primary"
             >
               View Projects
             </StarBorder>
@@ -85,14 +84,14 @@ const Hero = () => {
               color="#ffffff"
               speed="4s"
               thickness={2}
-              innerClassName="bg-white/[0.06] backdrop-blur-md text-white px-7 sm:px-8 py-3.5 sm:py-4 font-bold uppercase tracking-wider text-xs sm:text-sm text-center transition-colors hover:bg-white hover:text-black"
+              innerClassName="bg-white/[0.06] backdrop-blur-md text-white px-6 sm:px-8 py-3 sm:py-3.5 font-bold uppercase tracking-wider text-xs sm:text-sm text-center transition-colors hover:bg-white hover:text-black"
             >
               Contact Me
             </StarBorder>
           </div>
         </div>
 
-        <div className="flex justify-center order-1 md:order-2 hero-fade relative z-10 pt-2">
+        <div className="flex justify-center order-1 md:order-2 hero-fade relative z-10 py-3 sm:py-4">
           {/* Lightweight CSS radial glow replacing extra ShapeBlur WebGL context */}
           <div
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[125%] h-[125%] rounded-full pointer-events-none z-[-1] opacity-55"
@@ -102,22 +101,22 @@ const Hero = () => {
             }}
           />
 
-          <div className="relative p-2.5 rounded-3xl bg-white/[0.04] backdrop-blur-xl border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.6)] group">
-            <div className="w-60 sm:w-72 md:w-80 lg:w-96 rounded-2xl overflow-hidden relative z-10 bg-dark-lighter">
+          <div className="relative p-2 sm:p-2.5 rounded-3xl bg-white/[0.04] backdrop-blur-xl border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.6)] group">
+            <div className="w-56 sm:w-64 md:w-72 lg:w-[clamp(16rem,50vh,22rem)] rounded-2xl overflow-hidden relative z-10 bg-dark-lighter">
               <img
                 src="/Group 1.png"
                 alt="Mohamed Houz"
-                className="w-full h-auto object-cover block filter grayscale group-hover:grayscale-0 transition-all duration-700"
+                className="w-full h-auto max-h-[58vh] object-cover block filter grayscale group-hover:grayscale-0 transition-all duration-700"
                 loading="eager"
               />
             </div>
 
             <BorderBeam size={250} duration={12} colorFrom="#E31E24" colorTo="#ffffff" />
 
-            <div className="absolute -bottom-4 -left-3 sm:-bottom-5 sm:-left-6 bg-secondary text-dark px-4 py-2 sm:px-6 sm:py-2.5 rounded-full font-heading uppercase text-xs sm:text-sm tracking-wider shadow-xl z-20 border-2 border-dark">
+            <div className="absolute -bottom-3.5 -left-3 sm:-bottom-4 sm:-left-5 bg-secondary text-dark px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-heading uppercase text-[11px] sm:text-xs tracking-wider shadow-xl z-20 border-2 border-dark">
               Developer
             </div>
-            <div className="absolute -top-4 -right-3 sm:-top-5 sm:-right-6 bg-primary text-white px-4 py-2 sm:px-6 sm:py-2.5 rounded-full font-heading uppercase text-xs sm:text-sm tracking-wider shadow-xl z-20 border-2 border-dark">
+            <div className="absolute -top-3.5 -right-3 sm:-top-4 sm:-right-5 bg-primary text-white px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-heading uppercase text-[11px] sm:text-xs tracking-wider shadow-xl z-20 border-2 border-dark">
               Designer
             </div>
           </div>
